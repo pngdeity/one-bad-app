@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Powder-blue bathroom scale platform inside safe zone -->
+    <path
+        android:pathData="M30,22 L78,22 Q86,22 86,30 L86,78 Q86,86 78,86 L30,86 Q22,86 22,78 L22,30 Q22,22 30,22 Z"
+        android:strokeColor="#487FA5"
+        android:strokeWidth="1.4">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="22"
+                android:endX="54"
+                android:endY="86"
+                android:type="linear">
+                <item android:offset="0" android:color="#90C7E8" />
+                <item android:offset="0.5" android:color="#6EB0D8" />
+                <item android:offset="1" android:color="#4F93C2" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Footpad ribs -->
+    <path
+        android:pathData="M29,51 L79,51 M29,57 L79,57 M29,63 L79,63 M29,69 L79,69 M29,75 L79,75"
+        android:strokeColor="#33FFFFFF"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round" />
+    <!-- Recessed dial housing -->
+    <path
+        android:pathData="M36,27 Q54,23 72,27 L70,42 Q54,47 38,42 Z"
+        android:fillColor="#23282E"
+        android:strokeColor="#C8D3DC"
+        android:strokeWidth="1.4" />
+    <!-- Dial face -->
+    <path
+        android:pathData="M38,29 Q54,26 70,29 L68,40 Q54,44 40,40 Z"
+        android:fillColor="#F2F4F6" />
+    <!-- Dial tick marks -->
+    <path
+        android:pathData="M43,32 L45,38 M48,30 L49,36 M54,29 L54,36 M60,30 L59,36 M65,32 L63,38"
+        android:strokeColor="#22252A"
+        android:strokeWidth="1.1"
+        android:strokeLineCap="round" />
+    <!-- Red center needle -->
+    <path
+        android:pathData="M54,27 L54,42"
+        android:strokeColor="#D1242F"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+</vector>

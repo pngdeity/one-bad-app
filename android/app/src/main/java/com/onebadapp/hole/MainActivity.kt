@@ -4,9 +4,11 @@ import android.Manifest
 import android.annotation.SuppressLint
 import android.content.pm.PackageManager
 import android.graphics.Color
+import android.net.Uri
 import android.os.Bundle
 import android.view.WindowManager
 import android.webkit.PermissionRequest
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -25,6 +27,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var webView: WebView
     private lateinit var sensorBridge: SensorBridge
     private var pendingAudioPermission: PermissionRequest? = null
+    private var pendingFileCallback: ValueCallback<Array<Uri>>? = null
 
     private val requestMicPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -38,6 +41,18 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private val pickImageContent = registerForActivityResult(
+        ActivityResultContracts.GetContent()
+    ) { uri ->
+        val cb = pendingFileCallback ?: return@registerForActivityResult
+        pendingFileCallback = null
+        if (uri != null) {
+            cb.onReceiveValue(arrayOf(uri))
+        } else {
+            cb.onReceiveValue(null)
+        }
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -47,7 +62,7 @@ class MainActivity : AppCompatActivity() {
         hideSystemBars()
 
         webView = WebView(this).apply {
-            setBackgroundColor(Color.parseColor("#111316"))
+            setBackgroundColor(Color.parseColor(BuildConfig.BG_COLOR))
             settings.javaScriptEnabled = true
             settings.domStorageEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
@@ -84,13 +99,25 @@ class MainActivity : AppCompatActivity() {
                     requestMicPermission.launch(Manifest.permission.RECORD_AUDIO)
                 }
             }
+
+            override fun onShowFileChooser(
+                webView: WebView?,
+                filePathCallback: ValueCallback<Array<Uri>>?,
+                fileChooserParams: FileChooserParams?
+            ): Boolean {
+                pendingFileCallback?.onReceiveValue(null)
+                pendingFileCallback = filePathCallback
+                val mime = fileChooserParams?.acceptTypes?.firstOrNull { it.isNotBlank() } ?: "image/*"
+                pickImageContent.launch(mime)
+                return true
+            }
         }
 
         sensorBridge = SensorBridge(this, webView)
         webView.addJavascriptInterface(sensorBridge, "OneBadAppAndroid")
 
         setContentView(webView)
-        webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html")
+        webView.loadUrl("https://appassets.androidplatform.net/assets/www/${BuildConfig.START_PATH}")
     }
 
     private fun hideSystemBars() {
@@ -117,18 +144,26 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        sensorBridge.start()
+        if (BuildConfig.ENABLE_ACCEL_SENSOR) {
+            sensorBridge.start()
+        }
         webView.onResume()
     }
 
     override fun onPause() {
-        sensorBridge.stop()
+        if (BuildConfig.ENABLE_ACCEL_SENSOR) {
+            sensorBridge.stop()
+        }
         webView.onPause()
         super.onPause()
     }
 
     override fun onDestroy() {
-        sensorBridge.stop()
+        if (BuildConfig.ENABLE_ACCEL_SENSOR) {
+            sensorBridge.stop()
+        }
+        pendingFileCallback?.onReceiveValue(null)
+        pendingFileCallback = null
         webView.destroy()
         super.onDestroy()
     }

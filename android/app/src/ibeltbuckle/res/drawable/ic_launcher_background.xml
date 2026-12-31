@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Shirt strip above waist -->
+    <path android:pathData="M0,0h108v30h-108z" android:fillColor="#1C1E22" />
+    <!-- Denim jeans background -->
+    <path android:pathData="M0,30h108v78h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="30"
+                android:endX="54"
+                android:endY="108"
+                android:type="linear">
+                <item android:offset="0" android:color="#35587A" />
+                <item android:offset="0.5" android:color="#294866" />
+                <item android:offset="1" android:color="#1E364D" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Leather belt strap -->
+    <path android:pathData="M0,40h108v28h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="40"
+                android:endX="54"
+                android:endY="68"
+                android:type="linear">
+                <item android:offset="0" android:color="#3E2A1E" />
+                <item android:offset="1" android:color="#180E09" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

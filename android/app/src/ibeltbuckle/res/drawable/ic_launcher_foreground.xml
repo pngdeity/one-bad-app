@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Jeans belt loops -->
+    <path
+        android:pathData="M24,33h8v42h-8z M76,33h8v42h-8z"
+        android:fillColor="#2A4A68"
+        android:strokeColor="#182C3F"
+        android:strokeWidth="1" />
+    <!-- Buckle drop shadow -->
+    <path
+        android:pathData="M31,56 A23,17 0 1,0 77,56 A23,17 0 1,0 31,56 Z"
+        android:fillColor="#88110B07" />
+    <!-- Oversized oval western metallic buckle -->
+    <path
+        android:pathData="M31,54 A23,17 0 1,0 77,54 A23,17 0 1,0 31,54 Z"
+        android:strokeColor="#2E2416"
+        android:strokeWidth="1.2">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="31"
+                android:startY="37"
+                android:endX="77"
+                android:endY="71"
+                android:type="linear">
+                <item android:offset="0" android:color="#F2E6CE" />
+                <item android:offset="0.4" android:color="#D3B680" />
+                <item android:offset="0.75" android:color="#8C7449" />
+                <item android:offset="1" android:color="#4A3C25" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Inner engraved oval border -->
+    <path
+        android:pathData="M36,54 A18,12.5 0 1,0 72,54 A18,12.5 0 1,0 36,54 Z"
+        android:fillColor="#446F5B37"
+        android:strokeColor="#B3FFF4DC"
+        android:strokeWidth="1.1" />
+    <!-- Western star emblem -->
+    <path
+        android:pathData="M54,45 L56.4,51.2 L63,51.6 L57.9,55.6 L59.6,62 L54,58.3 L48.4,62 L50.1,55.6 L45,51.6 L51.6,51.2 Z"
+        android:fillColor="#F5E8CE"
+        android:strokeColor="#4D3E24"
+        android:strokeWidth="0.9" />
+</vector>

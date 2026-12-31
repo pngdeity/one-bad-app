@@ -53,9 +53,32 @@ npx biome check .
 npm test
 ```
 
-## Android Build (Pixel 10)
+## Android Build & Obtainium (Pixel 10)
 
-After running `./scripts/build-web.sh`, open `android/` in Android Studio (or run `gradle assembleDebug` on a machine with Android SDK 35 installed). `syncWebAssets` copies `web/dist/` into `assets/www/` automatically before `preBuild`.
+Each of the 4 apps builds as its own standalone Android APK (`com.onebadapp.{hole,iscale,ibeltbuckle,birthday}`) with its own adaptive launcher icon and native launch theme. Pushing a `v*` tag triggers [`.github/workflows/android-release.yml`](.github/workflows/android-release.yml) and attaches all 4 APKs to a GitHub Release.
+
+### Install via Obtainium
+
+In **Obtainium** → **Add App**, paste `https://github.com/pngdeity/one-bad-app` and set the **Filter APKs by regular expression** field for each app:
+
+| App | Package ID | Obtainium APK Regex Filter |
+| --- | --- | --- |
+| How Deep Is This Hole? | `com.onebadapp.hole` | `how-deep-is-this-hole-.*\.apk` |
+| iScale | `com.onebadapp.iscale` | `iscale-.*\.apk` |
+| iBeltBuckle | `com.onebadapp.ibeltbuckle` | `ibeltbuckle-.*\.apk` |
+| Is It My Birthday? | `com.onebadapp.birthday` | `is-it-my-birthday-.*\.apk` |
+
+*(Initial releases use Gradle's ephemeral debug signing config because Android rejects literally unsigned APKs.)*
+
+### Build Locally
+
+After running `./scripts/build-web.sh`, open `android/` in Android Studio or run:
+
+```bash
+gradle -p android assembleHoleRelease assembleIscaleRelease assembleIbeltbuckleRelease assembleBirthdayRelease
+```
+
+`syncWebAssets` copies `web/dist/` into `assets/www/` automatically before `preBuild`.
 
 ## License
 
