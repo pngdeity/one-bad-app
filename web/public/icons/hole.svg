@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+  <title>How Deep Is This Hole icon</title>
+  <defs>
+    <clipPath id="icon-clip">
+      <rect x="0" y="0" width="120" height="120" rx="22" ry="22"/>
+    </clipPath>
+    <clipPath id="hole-inner-clip">
+      <circle cx="69" cy="60" r="33"/>
+    </clipPath>
+    <linearGradient id="bg-blue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0B75C9"/>
+      <stop offset="50%" stop-color="#0064B4"/>
+      <stop offset="100%" stop-color="#00559B"/>
+    </linearGradient>
+    <linearGradient id="rim-metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8A827C"/>
+      <stop offset="45%" stop-color="#67605B"/>
+      <stop offset="100%" stop-color="#3A3532"/>
+    </linearGradient>
+    <linearGradient id="hole-wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5B5B5B"/>
+      <stop offset="55%" stop-color="#515151"/>
+      <stop offset="100%" stop-color="#2E2E2E"/>
+    </linearGradient>
+    <linearGradient id="ios-gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.44"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#icon-clip)">
+    <!-- Base blue background -->
+    <rect x="0" y="0" width="120" height="120" fill="url(#bg-blue)"/>
+
+    <!-- Left-edge crisp white ruler markings -->
+    <g stroke="#F0F5FA" stroke-linecap="round">
+      <!-- Vertical spine -->
+      <line x1="6" y1="8" x2="6" y2="112" stroke-width="1.2" opacity="0.65"/>
+      <!-- Major ticks -->
+      <line x1="6" y1="14" x2="19" y2="14" stroke-width="2"/>
+      <line x1="6" y1="37" x2="19" y2="37" stroke-width="2"/>
+      <line x1="6" y1="60" x2="19" y2="60" stroke-width="2"/>
+      <line x1="6" y1="83" x2="19" y2="83" stroke-width="2"/>
+      <line x1="6" y1="106" x2="19" y2="106" stroke-width="2"/>
+      <!-- Half ticks -->
+      <line x1="6" y1="25.5" x2="14.5" y2="25.5" stroke-width="1.4"/>
+      <line x1="6" y1="48.5" x2="14.5" y2="48.5" stroke-width="1.4"/>
+      <line x1="6" y1="71.5" x2="14.5" y2="71.5" stroke-width="1.4"/>
+      <line x1="6" y1="94.5" x2="14.5" y2="94.5" stroke-width="1.4"/>
+      <!-- Quarter ticks -->
+      <line x1="6" y1="19.75" x2="11" y2="19.75" stroke-width="1" opacity="0.9"/>
+      <line x1="6" y1="31.25" x2="11" y2="31.25" stroke-width="1" opacity="0.9"/>
+      <line x1="6" y1="42.75" x2="11" y2="42.75" stroke-width="1" opacity="0.9"/>
+      <line x1="6" y1="54.25" x2="11" y2="54.25" stroke-width="1" opacity="0.9"/>
+      <line x1="6" y1="65.75" x2="11" y2="65.75" stroke-width="1" opacity="0.9"/>
+      <line x1="6" y1="77.25" x2="11" y2="77.25" stroke-width="1" opacity="0.9"/>
+      <line x1="6" y1="88.75" x2="11" y2="88.75" stroke-width="1" opacity="0.9"/>
+      <line x1="6" y1="100.25" x2="11" y2="100.25" stroke-width="1" opacity="0.9"/>
+    </g>
+    <!-- Tiny ruler numerals -->
+    <g fill="#F0F5FA" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="7.5" font-weight="700" opacity="0.95">
+      <text x="19" y="16.5">0</text>
+      <text x="19" y="39.5">1</text>
+      <text x="19" y="62.5">2</text>
+      <text x="19" y="85.5">3</text>
+      <text x="19" y="108.5">4</text>
+    </g>
+
+    <!-- Subtle drop shadow behind hole rim -->
+    <circle cx="69" cy="61.5" r="41.5" fill="#002240" opacity="0.45"/>
+
+    <!-- Thick metallic gray-brown rim -->
+    <circle cx="69" cy="60" r="41" fill="url(#rim-metal)"/>
+    <circle cx="69" cy="60" r="40.5" fill="none" stroke="#9B948F" stroke-width="0.8" opacity="0.5"/>
+    <circle cx="69" cy="60" r="33.5" fill="none" stroke="#221F1D" stroke-width="1.2" opacity="0.7"/>
+
+    <!-- Hole interior: upper gray basin wall + overlapping deep black lower void -->
+    <g clip-path="url(#hole-inner-clip)">
+      <rect x="35" y="26" width="68" height="68" fill="url(#hole-wall)"/>
+      <!-- Curved rim shadow creating the bottomless void perspective -->
+      <path d="M 28 60 Q 69 78 110 60 L 110 100 L 28 100 Z" fill="#000000"/>
+      <!-- Soft inner top lip shadow -->
+      <ellipse cx="69" cy="56" rx="34" ry="30" fill="none" stroke="#000000" stroke-width="4" opacity="0.22"/>
+    </g>
+
+    <!-- Classic iOS 3.x curved glossy upper highlight -->
+    <path d="M -6 -6 L 126 -6 L 126 52 Q 60 69 -6 52 Z" fill="url(#ios-gloss)"/>
+    <!-- Crisp subtle inner rim -->
+    <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="21.5" ry="21.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  </g>
+</svg>

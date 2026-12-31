@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="120"
+    android:viewportHeight="120">
+
+    <!-- Left-edge crisp white ruler markings (inset for adaptive icon safe zone) -->
+    <path
+        android:pathData="M21,24 L21,96 M21,27 L31,27 M21,43.5 L31,43.5 M21,60 L31,60 M21,76.5 L31,76.5 M21,93 L31,93 M21,35.25 L27.5,35.25 M21,51.75 L27.5,51.75 M21,68.25 L27.5,68.25 M21,84.75 L27.5,84.75"
+        android:strokeColor="#F0F5FA"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round" />
+
+    <!-- Subtle hole shadow -->
+    <path
+        android:pathData="M67,31 A30,30 0 1,0 67,91 A30,30 0 1,0 67,31 Z"
+        android:fillColor="#66002240" />
+
+    <!-- Thick metallic gray-brown circular rim (#67605B) -->
+    <path android:pathData="M67,30 A30,30 0 1,0 67,90 A30,30 0 1,0 67,30 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="37"
+                android:startY="30"
+                android:endX="97"
+                android:endY="90"
+                android:type="linear">
+                <item android:offset="0" android:color="#8A827C" />
+                <item android:offset="0.45" android:color="#67605B" />
+                <item android:offset="1" android:color="#3A3532" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Upper interior hole wall (#515151) -->
+    <path android:pathData="M67,36 A24,24 0 1,0 67,84 A24,24 0 1,0 67,36 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="67"
+                android:startY="36"
+                android:endX="67"
+                android:endY="84"
+                android:type="linear">
+                <item android:offset="0" android:color="#5B5B5B" />
+                <item android:offset="0.6" android:color="#515151" />
+                <item android:offset="1" android:color="#2E2E2E" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Lower overlapping deep black abyss (#000000) -->
+    <path
+        android:pathData="M43,60 Q67,73 91,60 A24,24 0 0,1 43,60 Z"
+        android:fillColor="#000000" />
+</vector>

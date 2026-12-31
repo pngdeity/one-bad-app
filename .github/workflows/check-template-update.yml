@@ -1,0 +1,57 @@
+name: Template Update
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+jobs:
+  check-update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+      - name: Install copier
+        run: pip install copier
+      # Exit 2 means a newer template version exists; 0 means up to date.
+      - name: Check for a newer template version
+        id: check
+        run: |
+          set +e
+          copier check-update --quiet
+          code=$?
+          set -e
+          case "$code" in
+            0) echo "up to date" ;;
+            2) echo "newer version available"; echo "stale=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "check-update failed with exit $code"; exit "$code" ;;
+          esac
+      - name: Open an issue
+        if: steps.check.outputs.stale == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TEMPLATE_URL: https://github.com/pngdeity/template
+        run: |
+          existing=$(gh issue list --label template-update --state open --json number --jq 'length')
+          if [ "$existing" -gt 0 ]; then
+            echo "An open template-update issue already exists; not opening another."
+            exit 0
+          fi
+          gh issue create \
+            --title "Template update available" \
+            --label template-update \
+            --body "A newer version of $TEMPLATE_URL is available.
+
+          Apply it with:
+
+          \`\`\`bash
+          copier update --trust
+          \`\`\`
+          "

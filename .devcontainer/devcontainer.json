@@ -1,0 +1,14 @@
+{
+  "name": "one-bad-app",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/devcontainers/features/rust:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["denoland.vscode-deno", "rust-lang.rust-analyzer"]
+    }
+  }
+}

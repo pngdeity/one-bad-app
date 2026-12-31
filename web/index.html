@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="./icons/hole.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>One Bad App</title>
+  </head>
+  <body>
+    <main class="springboard" aria-label="One Bad App launcher">
+      <div class="iphone-shell">
+        <div class="speaker" aria-hidden="true"></div>
+        <div class="screen">
+          <header class="status-bar" aria-hidden="true">
+            <span class="carrier">AT&amp;T 3G</span>
+            <span id="clock" class="clock">9:41 AM</span>
+            <span class="battery"><span class="battery-fill"></span></span>
+          </header>
+
+          <nav class="app-grid" aria-label="Apps">
+            <a class="app-tile" data-app="iscale" href="./iscale/index.html">
+              <img src="./icons/iscale.svg" alt="" />
+              <span>iScale</span>
+            </a>
+            <a class="app-tile" data-app="ibeltbuckle" href="./ibeltbuckle/index.html">
+              <img src="./icons/ibeltbuckle.svg" alt="" />
+              <span>iBeltBuckle</span>
+            </a>
+            <a class="app-tile" data-app="hole" href="./hole/index.html">
+              <img src="./icons/hole.svg" alt="" />
+              <span>How Deep?</span>
+            </a>
+            <a class="app-tile" data-app="birthday" href="./birthday/index.html">
+              <img src="./icons/birthday.svg" alt="" />
+              <span>Birthday?</span>
+            </a>
+          </nav>
+
+          <section class="launcher-options">
+            <label class="opt">
+              <input id="chk-frame" type="checkbox" checked />
+              <span>iPhone frame</span>
+            </label>
+            <label class="opt">
+              <input id="chk-badge" type="checkbox" checked />
+              <span>Sketch badge</span>
+            </label>
+          </section>
+
+          <footer class="dock" aria-hidden="true">
+            <div class="dock-reflect"></div>
+          </footer>
+        </div>
+        <div class="home-button" aria-hidden="true"></div>
+      </div>
+
+      <p class="footer-note">
+        Single-codebase Rust/WASM + Static Web + Android Pixel 10 recreations from Julian Smith&rsquo;s
+        <em>One Bad App</em>. Triple-tap, hold top-left, or press <kbd>M</kbd> inside any app for hidden controls.
+      </p>
+    </main>
+    <script type="module" src="./src/launcher.ts"></script>
+  </body>
+</html>

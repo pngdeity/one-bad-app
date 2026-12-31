@@ -1,0 +1,4 @@
+title = "one-bad-app secret detection"
+
+[extend]
+useDefault = true

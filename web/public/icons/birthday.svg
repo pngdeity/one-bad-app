@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="512" height="512">
+  <title>Is It My Birthday icon</title>
+  <defs>
+    <clipPath id="clip">
+      <rect x="0" y="0" width="120" height="120" rx="22" ry="22"/>
+    </clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7EBF0"/>
+    </linearGradient>
+    <linearGradient id="frosting" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#965D36"/>
+      <stop offset="55%" stop-color="#7A4A2A"/>
+      <stop offset="100%" stop-color="#56311A"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+      <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect x="0" y="0" width="120" height="120" fill="url(#bg)"/>
+    <!-- Cake plate shadow -->
+    <ellipse cx="60" cy="96" rx="44" ry="12" fill="#000000" opacity="0.14"/>
+    <!-- Tan rim plate -->
+    <ellipse cx="60" cy="91" rx="42" ry="12" fill="#C99D6F" stroke="#9C734A" stroke-width="1.2"/>
+    <!-- Cake cylindrical body -->
+    <path d="M 24 62 L 24 85 A 36 10 0 0 0 96 85 L 96 62 Z" fill="#5F361C"/>
+    <!-- Frosting drips -->
+    <path d="M 24 62 Q 30 74 37 66 Q 45 78 52 66 Q 60 79 68 66 Q 76 76 83 66 Q 90 74 96 62 L 96 58 L 24 58 Z" fill="url(#frosting)"/>
+    <!-- Top chocolate ellipse -->
+    <ellipse cx="60" cy="60" rx="36" ry="10.5" fill="#9E653E" stroke="#6E4124" stroke-width="1"/>
+    <ellipse cx="60" cy="59" rx="30" ry="7.5" fill="#B2764C" opacity="0.45"/>
+
+    <!-- 6 colorful birthday candles + glowing flames -->
+    <g>
+      <!-- Blue -->
+      <rect x="33" y="34" width="5.5" height="25" rx="1.5" fill="#2980D9"/>
+      <line x1="35.75" y1="30" x2="35.75" y2="34" stroke="#333" stroke-width="1.1"/>
+      <path d="M 35.75 21 C 39.5 26 39 30.5 35.75 31 C 32.5 30.5 32 26 35.75 21 Z" fill="#FFAA00"/>
+      <ellipse cx="35.75" cy="27.5" rx="1.6" ry="2.6" fill="#FFF7A8"/>
+      <!-- Pink -->
+      <rect x="42.5" y="31" width="5.5" height="29" rx="1.5" fill="#E84E95"/>
+      <line x1="45.25" y1="27" x2="45.25" y2="31" stroke="#333" stroke-width="1.1"/>
+      <path d="M 45.25 18 C 49 23 48.5 27.5 45.25 28 C 42 27.5 41.5 23 45.25 18 Z" fill="#FFAA00"/>
+      <ellipse cx="45.25" cy="24.5" rx="1.6" ry="2.6" fill="#FFF7A8"/>
+      <!-- Yellow -->
+      <rect x="52" y="36" width="5.5" height="25" rx="1.5" fill="#F2C92B"/>
+      <line x1="54.75" y1="32" x2="54.75" y2="36" stroke="#333" stroke-width="1.1"/>
+      <path d="M 54.75 23 C 58.5 28 58 32.5 54.75 33 C 51.5 32.5 51 28 54.75 23 Z" fill="#FFAA00"/>
+      <ellipse cx="54.75" cy="29.5" rx="1.6" ry="2.6" fill="#FFF7A8"/>
+      <!-- Green -->
+      <rect x="61.5" y="30" width="5.5" height="30" rx="1.5" fill="#32B55A"/>
+      <line x1="64.25" y1="26" x2="64.25" y2="30" stroke="#333" stroke-width="1.1"/>
+      <path d="M 64.25 17 C 68 22 67.5 26.5 64.25 27 C 61 26.5 60.5 22 64.25 17 Z" fill="#FFAA00"/>
+      <ellipse cx="64.25" cy="23.5" rx="1.6" ry="2.6" fill="#FFF7A8"/>
+      <!-- Purple -->
+      <rect x="71" y="35" width="5.5" height="25" rx="1.5" fill="#8C48C7"/>
+      <line x1="73.75" y1="31" x2="73.75" y2="35" stroke="#333" stroke-width="1.1"/>
+      <path d="M 73.75 22 C 77.5 27 77 31.5 73.75 32 C 70.5 31.5 70 27 73.75 22 Z" fill="#FFAA00"/>
+      <ellipse cx="73.75" cy="28.5" rx="1.6" ry="2.6" fill="#FFF7A8"/>
+      <!-- Orange-Red -->
+      <rect x="80.5" y="33" width="5.5" height="26" rx="1.5" fill="#EA4C2B"/>
+      <line x1="83.25" y1="29" x2="83.25" y2="33" stroke="#333" stroke-width="1.1"/>
+      <path d="M 83.25 20 C 87 25 86.5 29.5 83.25 30 C 80 29.5 79.5 25 83.25 20 Z" fill="#FFAA00"/>
+      <ellipse cx="83.25" cy="26.5" rx="1.6" ry="2.6" fill="#FFF7A8"/>
+    </g>
+
+    <!-- Classic iOS top sheen -->
+    <path d="M -6 -6 L 126 -6 L 126 52 Q 60 68 -6 52 Z" fill="url(#gloss)"/>
+    <rect x="0.75" y="0.75" width="118.5" height="118.5" rx="21.5" fill="none" stroke="#C5CBD4" stroke-width="1.5"/>
+  </g>
+</svg>

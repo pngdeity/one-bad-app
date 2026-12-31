@@ -1,0 +1,33 @@
+name: Verify Signed Commits
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify all PR commits have verified signatures
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          unverified=$(gh api --paginate \
+            "repos/${GITHUB_REPOSITORY}/pulls/${PR_NUMBER}/commits" \
+            --jq '.[] | select(.commit.verification.verified != true) | "  \(.sha[0:7]) \(.commit.message | split("\n")[0]) (\(.commit.author.name)) — \(.commit.verification.reason)"')
+          if [ -n "$unverified" ]; then
+            echo "Found commit(s) without a GitHub-verified signature:"
+            printf '%s\n' "$unverified"
+            exit 1
+          fi
+          echo "All PR commits have verified signatures."

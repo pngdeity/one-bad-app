@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="../icons/iscale.svg" />
+    <title>iScale</title>
+  </head>
+  <body>
+    <div id="shell" class="shell">
+      <div class="device-frame">
+        <div class="device-speaker" aria-hidden="true"></div>
+        <main id="screen" class="screen" aria-label="iScale bathroom scale surface">
+          <div class="dial-window-wrap">
+            <canvas id="dial-canvas" width="900" height="420"></canvas>
+            <div class="dial-glass-shadow" aria-hidden="true"></div>
+          </div>
+
+          <div id="crack-overlay" class="crack-overlay" hidden aria-hidden="true">
+            <svg viewBox="0 0 800 480" preserveAspectRatio="none" aria-hidden="true">
+              <g stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.4" fill="none" stroke-linecap="round">
+                <path d="M405,235 L330,175 L245,145 L140,80" />
+                <path d="M405,235 L465,165 L560,115 L710,55" />
+                <path d="M405,235 L495,250 L620,275 L780,320" />
+                <path d="M405,235 L370,320 L315,405 L260,475" />
+                <path d="M405,235 L290,260 L165,245 L30,270" />
+                <path d="M405,235 L440,310 L515,385 L625,465" />
+                <path d="M330,175 L350,95 L325,15" />
+                <path d="M465,165 L445,80 L470,10" />
+                <path d="M495,250 L535,175 L615,150" />
+                <path d="M290,260 L265,340 L185,390" />
+                <path d="M370,320 L440,310" />
+                <path d="M330,175 L465,165" />
+                <path d="M290,260 L330,175" />
+                <path d="M495,250 L440,310" />
+              </g>
+              <g stroke="#ffffff" stroke-opacity="0.08" stroke-width="4" fill="none">
+                <path d="M405,235 L330,175 L140,80" />
+                <path d="M405,235 L465,165 L710,55" />
+                <path d="M405,235 L370,320 L260,475" />
+              </g>
+            </svg>
+          </div>
+        </main>
+        <div class="device-home" aria-hidden="true"></div>
+      </div>
+
+      <aside id="sketch-badge" class="sketch-badge" hidden>
+        <img src="../icons/iscale.svg" alt="" class="sketch-badge-icon" />
+        <div class="sketch-badge-text">
+          <div class="sketch-badge-title">iScale</div>
+          <div class="sketch-badge-sub">Status: Rejected by Phase 4.</div>
+        </div>
+      </aside>
+
+      <div id="drawer-backdrop" class="drawer-backdrop" hidden>
+        <section class="settings-drawer" role="dialog" aria-modal="true" aria-label="iScale settings">
+          <header class="drawer-header">
+            <img src="../icons/iscale.svg" alt="" class="drawer-icon" />
+            <div>
+              <h2>iScale</h2>
+              <p>Status: Rejected by Phase 4.</p>
+            </div>
+            <button id="btn-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
+          </header>
+
+          <div class="drawer-body">
+            <div class="control-row">
+              <div class="control-group">
+                <label for="sel-mode">Mode</label>
+                <select id="sel-mode">
+                  <option value="adult">Adult Overload (Sketch)</option>
+                  <option value="baby">Baby Mode (12–18 Weeks)</option>
+                  <option value="manual">Manual Scale (0–300 lb)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="sel-unit">Units</label>
+                <select id="sel-unit">
+                  <option value="lb">Pounds (lb)</option>
+                  <option value="kg">Kilograms (kg)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <label><input type="checkbox" id="chk-sound" checked /> Crunch SFX</label>
+              <label><input type="checkbox" id="chk-badge" /> Sketch badge</label>
+            </div>
+
+            <div class="control-group">
+              <span class="group-label">Test Weight</span>
+              <div class="sim-buttons">
+                <button type="button" data-weight="14">14 lb Baby</button>
+                <button type="button" data-weight="75">75 lb</button>
+                <button type="button" data-weight="175">175 lb Adult</button>
+              </div>
+            </div>
+
+            <div class="drawer-actions">
+              <button id="btn-replace" type="button">Replace iPhone</button>
+              <a class="drawer-link" href="../index.html">All Apps</a>
+            </div>
+
+            <div class="telemetry">
+              <span>Weight: <strong id="tel-weight">0 lb</strong></span>
+              <span>State: <strong id="tel-state">intact</strong></span>
+              <span>iPhones destroyed: <strong id="tel-destroyed">0</strong></span>
+            </div>
+
+            <p class="hint">
+              Press &amp; hold the white surface (or add multiple fingers) to stand on the scale.
+              Past 140 lb in Adult Overload mode, the glass crunches and cuts to dead black.
+              Double-tap, hold 1.5 s, or press R to replace the phone. Open menu: triple-tap, hold top-left, or press M / Esc.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="../src/iscale/main.ts"></script>
+  </body>
+</html>

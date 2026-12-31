@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#111316" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/svg+xml" href="../icons/hole.svg" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <title>How Deep Is This Hole?</title>
+  </head>
+  <body>
+    <div id="shell" class="shell">
+      <div class="device-frame" id="device-frame">
+        <div class="device-speaker" aria-hidden="true"></div>
+        <main
+          id="screen"
+          class="screen"
+          aria-label="How Deep Is This Hole measurement surface"
+        >
+          <div id="readout" class="readout" aria-live="assertive" aria-atomic="true" hidden>
+            <span id="readout-primary" class="readout-primary">4</span><span id="readout-suffix" class="readout-suffix">"</span>
+          </div>
+        </main>
+        <div class="device-home" aria-hidden="true"></div>
+      </div>
+
+      <aside id="sketch-badge" class="sketch-badge" hidden>
+        <img src="../icons/hole.svg" alt="" class="sketch-badge-icon" />
+        <div class="sketch-badge-text">
+          <div class="sketch-badge-title">How Deep Is This Hole?</div>
+          <div class="sketch-badge-sub">Status: Rejected by Phase 1.</div>
+        </div>
+      </aside>
+
+      <div id="drawer-backdrop" class="drawer-backdrop" hidden>
+        <section id="settings-drawer" class="settings-drawer" role="dialog" aria-modal="true" aria-label="Settings">
+          <header class="drawer-header">
+            <img src="../icons/hole.svg" alt="" class="drawer-icon" />
+            <div>
+              <h2>How Deep Is This Hole?</h2>
+              <p>Status: Rejected by Phase 1.</p>
+            </div>
+            <button id="btn-close" class="icon-btn" type="button" aria-label="Close settings">&times;</button>
+          </header>
+
+          <div class="drawer-body">
+            <div class="control-group">
+              <label for="sel-mode">Mode</label>
+              <select id="sel-mode">
+                <option value="auto">Auto Drop / Pebble Timer</option>
+                <option value="acoustic">Acoustic Pebble Drop (Mic)</option>
+                <option value="gag">Authentic Gag (Always 4&quot;)</option>
+              </select>
+            </div>
+
+            <div class="control-row">
+              <div class="control-group">
+                <label for="sel-unit">Units</label>
+                <select id="sel-unit">
+                  <option value="in">Inches (&quot;)</option>
+                  <option value="ft_in">Feet &amp; Inches</option>
+                  <option value="cm">Centimeters (cm)</option>
+                  <option value="m">Meters (m)</option>
+                </select>
+              </div>
+              <div class="control-group">
+                <label for="sel-rounding">Precision</label>
+                <select id="sel-rounding">
+                  <option value="whole">Whole (Video)</option>
+                  <option value="tenths">Tenths (0.1)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="toggle-row">
+              <label><input type="checkbox" id="chk-voice" checked /> Voice (Fred synth)</label>
+              <label><input type="checkbox" id="chk-thud" checked /> Sim thud SFX</label>
+              <label><input type="checkbox" id="chk-badge" /> Sketch badge</label>
+            </div>
+
+            <div class="control-group">
+              <span class="group-label">Test Drop Simulation</span>
+              <div class="sim-buttons">
+                <button type="button" data-sim-in="4">4&quot;</button>
+                <button type="button" data-sim-in="12">12&quot;</button>
+                <button type="button" data-sim-in="36">36&quot;</button>
+                <button type="button" data-sim-in="120">10 ft</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="drawer-actions">
+                <button id="btn-reset" type="button">Clear Screen</button>
+                <button id="btn-acoustic" type="button" hidden>Start Mic Listen</button>
+                <button id="btn-sensor-perm" type="button" hidden>Enable Motion Sensor</button>
+                <a class="drawer-link" href="../index.html">All Apps</a>
+              </div>
+            </div>
+
+            <div class="telemetry" id="telemetry">
+              <span>State: <strong id="tel-state">idle</strong></span>
+              <span>IMU: <strong id="tel-imu">waiting</strong></span>
+              <span>Source: <strong id="tel-source">none</strong></span>
+            </div>
+
+            <p class="hint">
+              Drop the phone onto a hole (or cushion) to measure free-fall depth.
+              Hold &amp; release screen to time a falling pebble.
+              Quick-click on desktop triggers the classic 4&quot; gag.
+              Open this menu anytime: triple-tap, hold top-left corner, or press M / Esc.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="../src/hole/main.ts"></script>
+  </body>
+</html>

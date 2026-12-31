@@ -1,0 +1,517 @@
+:root {
+  --font: "Helvetica Neue", Helvetica, Arial, -apple-system, BlinkMacSystemFont, sans-serif;
+  --item-h: 40px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1b1e24;
+  font-family: var(--font);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.device-frame {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.device-speaker,
+.device-home {
+  display: none;
+}
+
+.shell.framed {
+  background: radial-gradient(circle at 50% 30%, #23262c 0%, #0d0e11 75%);
+  padding: 20px;
+}
+
+.shell.framed .device-frame {
+  width: min(360px, 92vw);
+  height: auto;
+  aspect-ratio: 360 / 610;
+  background: linear-gradient(155deg, #2b2d32 0%, #111214 55%, #1c1e22 100%);
+  border-radius: 42px;
+  padding: 52px 20px 66px;
+  border: 2px solid #484c54;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.72),
+    inset 0 1px 2px rgba(255, 255, 255, 0.16);
+  position: relative;
+}
+
+.shell.framed .device-speaker {
+  display: block;
+  position: absolute;
+  top: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 52px;
+  height: 6px;
+  border-radius: 4px;
+  background: #0a0b0d;
+}
+
+.shell.framed .device-home {
+  display: block;
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #24262b, #0c0d10 75%);
+  border: 1px solid #353840;
+}
+
+.shell.framed .device-home::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1.5px solid #6c727c;
+  border-radius: 4px;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  /* Classic iOS 3.x vertical pinstripe grouped tableview background */
+  background-color: #c5ccd4;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.34) 0px,
+    rgba(255, 255, 255, 0.34) 2px,
+    transparent 2px,
+    transparent 7px
+  );
+}
+
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Glossy steel-blue iOS 3.x UINavigationBar */
+.nav-bar {
+  height: 46px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #b2c1d6 0%, #8aa0be 49%, #6e85a4 50%, #587194 100%);
+  border-bottom: 1px solid #2d3847;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.nav-bar h1 {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+  letter-spacing: -0.01em;
+}
+
+.nav-spacer {
+  width: 26px;
+}
+
+.info-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.content {
+  flex: 1;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.grouped-card {
+  background: #ffffff;
+  border: 1px solid #a1a8b2;
+  border-radius: 10px;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 1px 1px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.card-row {
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-label {
+  color: #2f3742;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.card-value {
+  color: #385487;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.result-area {
+  border-top: 1px solid #d4d9e0;
+  padding: 14px;
+  text-align: center;
+  background: #f8f9fb;
+}
+
+.result-area[hidden] {
+  display: none;
+}
+
+.result-headline {
+  color: #16191f;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.result-headline.is-party {
+  color: #187a38;
+}
+
+.result-detail {
+  margin-top: 4px;
+  color: #5b6573;
+  font-size: 13px;
+}
+
+.result-detail[hidden] {
+  display: none;
+}
+
+.glossy-btn {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border: 1px solid #1e3d66;
+  background: linear-gradient(180deg, #5d96df 0%, #3172c9 49%, #215eb2 50%, #1c519d 100%);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 700;
+  font-family: inherit;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.glossy-btn:active {
+  filter: brightness(0.92);
+}
+
+/* Classic dark-bezeled UIDatePicker drum */
+.picker-shell {
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #595e68 0%, #2b2e35 12%, #181a1f 88%, #0e1014 100%);
+  border-top: 1px solid #111316;
+  padding: 10px 10px 12px;
+}
+
+.picker-window {
+  height: calc(var(--item-h) * 5);
+  display: grid;
+  grid-template-columns: 1.55fr 6px 0.75fr;
+  background: linear-gradient(
+    180deg,
+    #4b4e57 0%,
+    #dfe2e7 18%,
+    #f9fafb 50%,
+    #dfe2e7 82%,
+    #4b4e57 100%
+  );
+  border-radius: 6px;
+  border: 2px solid #0f1114;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.wheel-divider {
+  background: linear-gradient(180deg, #32353d 0%, #7f8590 50%, #32353d 100%);
+  border-left: 1px solid #1b1d22;
+  border-right: 1px solid #1b1d22;
+  z-index: 4;
+}
+
+.wheel {
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  padding: calc(var(--item-h) * 2) 0;
+  position: relative;
+  z-index: 2;
+}
+
+.wheel::-webkit-scrollbar {
+  display: none;
+}
+
+.wheel-item {
+  height: var(--item-h);
+  scroll-snap-align: center;
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #16181c;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.wheel-month .wheel-item {
+  justify-content: flex-start;
+  padding-left: 14px;
+}
+
+.wheel-day .wheel-item {
+  justify-content: center;
+}
+
+.wheel-item.is-selected {
+  color: #0e1726;
+}
+
+.picker-selection-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--item-h) * 2);
+  height: var(--item-h);
+  background: linear-gradient(
+    180deg,
+    rgba(130, 158, 206, 0.44) 0%,
+    rgba(104, 134, 190, 0.24) 49%,
+    rgba(72, 102, 162, 0.32) 50%,
+    rgba(56, 86, 146, 0.42) 100%
+  );
+  border-top: 1px solid rgba(35, 52, 84, 0.55);
+  border-bottom: 1px solid rgba(35, 52, 84, 0.55);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.picker-cylinder-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.52) 0%,
+    rgba(0, 0, 0, 0.14) 22%,
+    rgba(0, 0, 0, 0) 38%,
+    rgba(0, 0, 0, 0) 62%,
+    rgba(0, 0, 0, 0.14) 78%,
+    rgba(0, 0, 0, 0.52) 100%
+  );
+}
+
+/* Optional lower-third sketch card */
+.sketch-badge {
+  position: fixed;
+  left: max(18px, env(safe-area-inset-left));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 28px 6px 6px;
+  background: linear-gradient(
+    to right,
+    rgba(10, 12, 16, 0.86) 0%,
+    rgba(10, 12, 16, 0.72) 72%,
+    rgba(10, 12, 16, 0) 100%
+  );
+  border-radius: 10px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.sketch-badge[hidden] {
+  display: none;
+}
+
+.sketch-badge-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.sketch-badge-title {
+  color: #f3f4f6;
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.sketch-badge-sub {
+  color: #c2c8d2;
+  font-size: 12px;
+}
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 50;
+  backdrop-filter: blur(4px);
+}
+
+.drawer-backdrop[hidden] {
+  display: none;
+}
+
+.settings-drawer {
+  width: min(100%, 380px);
+  background: rgba(20, 23, 29, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  color: #e8eaed;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+}
+
+.drawer-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.drawer-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.drawer-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.drawer-header p {
+  font-size: 12px;
+  color: #9aa3b0;
+}
+
+.icon-btn {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e8eaed;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.drawer-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #a7b0bd;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.control-group input[type="text"],
+.settings-drawer button,
+.drawer-link {
+  background: #1b1f27;
+  color: #e8eaed;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 13px;
+}
+
+.toggle-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.drawer-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}

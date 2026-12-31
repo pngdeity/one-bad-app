@@ -1,0 +1,13 @@
+# Repository metadata and GitHub settings.
+# Sync automatically via https://github.com/apps/settings or locally via:
+#   python3 scripts/sync-github.py
+repository:
+  description: "Faithful single-codebase recreations of the facetious iPhone apps from Julian Smith\u0027s One Bad App (Rust/WASM + Static Web + Android Pixel 10)."
+  homepage: "https://pngdeity.github.io/one-bad-app/"
+  topics: "rust, wasm, android, web, julian-smith, one-bad-app"
+  has_issues: true
+  has_wiki: false
+  has_projects: false
+  delete_branch_on_merge: true
+  enable_vulnerability_alerts: true
+  enable_automated_security_fixes: true

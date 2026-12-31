@@ -1,0 +1,34 @@
+name: Tasks Lint
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tasks-lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      # Every TASKS.md in the repository, not just the root one: monorepos keep
+      # one queue per package, and a malformed nested file blocks just the same.
+      # node_modules is excluded because a committed dependency may ship its own.
+      - name: Lint every TASKS.md
+        run: |
+          mapfile -t files < <(git ls-files -z '*TASKS.md' | tr '\0' '\n' | grep -v '/node_modules/' || true)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo 'No TASKS.md found in this repository, but this workflow was'
+            echo 'installed by include_tasks_lint. Restore TASKS.md, or remove'
+            echo '.github/workflows/tasks-lint.yml and this check.'
+            exit 1
+          fi
+          npx @tasks-md/lint "${files[@]}"

@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#6d84a2" />
+    <link rel="icon" type="image/svg+xml" href="../icons/birthday.svg" />
+    <title>Is It My Birthday?</title>
+  </head>
+  <body>
+    <div id="shell" class="shell">
+      <div class="device-frame">
+        <div class="device-speaker" aria-hidden="true"></div>
+        <main class="screen" aria-label="Is It My Birthday app">
+          <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+          <!-- Classic iOS 3.x glossy steel-blue UINavigationBar -->
+          <header class="nav-bar">
+            <span class="nav-spacer" aria-hidden="true"></span>
+            <h1>Is It My Birthday?</h1>
+            <button id="btn-info" class="info-btn" type="button" aria-label="Info and settings">i</button>
+          </header>
+
+          <!-- Pinstripe grouped background -->
+          <section class="content">
+            <div class="grouped-card">
+              <div class="card-row">
+                <span class="card-label">Selected Date</span>
+                <span id="selected-label" class="card-value">January 1</span>
+              </div>
+              <div id="result-area" class="result-area" aria-live="polite" hidden>
+                <div id="result-headline" class="result-headline"></div>
+                <div id="result-detail" class="result-detail" hidden></div>
+              </div>
+            </div>
+
+            <button id="btn-check" class="glossy-btn" type="button">Check</button>
+          </section>
+
+          <!-- Classic dark-bezeled 2-column UIDatePicker spinning drum -->
+          <section class="picker-shell" aria-label="Birth date picker">
+            <div class="picker-window">
+              <div class="picker-selection-bar" aria-hidden="true"></div>
+              <div id="wheel-month" class="wheel wheel-month" role="listbox" aria-label="Month"></div>
+              <div class="wheel-divider" aria-hidden="true"></div>
+              <div id="wheel-day" class="wheel wheel-day" role="listbox" aria-label="Day"></div>
+              <div class="picker-cylinder-shade" aria-hidden="true"></div>
+            </div>
+          </section>
+        </main>
+        <div class="device-home" aria-hidden="true"></div>
+      </div>
+
+      <aside id="sketch-badge" class="sketch-badge" hidden>
+        <img src="../icons/birthday.svg" alt="" class="sketch-badge-icon" />
+        <div class="sketch-badge-text">
+          <div class="sketch-badge-title">Is It My Birthday?</div>
+          <div class="sketch-badge-sub">Status: Under Phase 3 review.</div>
+        </div>
+      </aside>
+
+      <div id="drawer-backdrop" class="drawer-backdrop" hidden>
+        <section class="settings-drawer" role="dialog" aria-modal="true" aria-label="Birthday settings">
+          <header class="drawer-header">
+            <img src="../icons/birthday.svg" alt="" class="drawer-icon" />
+            <div>
+              <h2>Is It My Birthday?</h2>
+              <p>Status: Under Phase 3 review.</p>
+            </div>
+            <button id="btn-close" class="icon-btn" type="button" aria-label="Close">&times;</button>
+          </header>
+
+          <div class="drawer-body">
+            <div class="control-group">
+              <label for="inp-name">Your Name (optional)</label>
+              <input id="inp-name" type="text" placeholder="Julian" maxlength="32" />
+            </div>
+
+            <div class="toggle-row">
+              <label><input type="checkbox" id="chk-days" /> Show days remaining</label>
+              <label><input type="checkbox" id="chk-tick" checked /> Wheel tick SFX</label>
+              <label><input type="checkbox" id="chk-badge" /> Sketch badge</label>
+            </div>
+
+            <div class="drawer-actions">
+              <button id="btn-set-today" type="button">Set to Today</button>
+              <a class="drawer-link" href="../index.html">All Apps</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <script type="module" src="../src/birthday/main.ts"></script>
+  </body>
+</html>

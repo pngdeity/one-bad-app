@@ -1,0 +1,27 @@
+{
+  "name": "one-bad-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Faithful single-codebase recreations of the facetious iPhone apps from Julian Smith's One Bad App (Rust/WASM + Static Web + Android Pixel 10).",
+  "license": "MIT",
+  "author": "Nathan Somers <pngdeity@tutanota.com>",
+  "workspaces": [
+    "web"
+  ],
+  "keywords": [
+    "rust",
+    "wasm",
+    "android",
+    "web",
+    "julian-smith",
+    "one-bad-app"
+  ],
+  "scripts": {
+    "test": "node --test web/tests/*.test.mjs",
+    "build": "./scripts/build-web.sh"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.2"
+  }
+}
